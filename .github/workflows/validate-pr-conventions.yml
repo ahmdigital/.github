@@ -66,8 +66,11 @@ jobs:
 
       - name: Validate PR title
         env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
+          PR_TITLE=$(gh pr view "$PR_NUMBER" --json title --jq '.title')
+
           # Valid types are taken explicitly from releaseRules in .releaserc.json.
           # Type must be followed by a colon type:
           # Conventional commit breaking marker is allowed: type!: or type(scope)!:
@@ -228,9 +231,12 @@ jobs:
 
       - name: Validate breaking change consistency
         env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
+          PR_TITLE=$(gh pr view "$PR_NUMBER" --json title --jq '.title')
+
           # Check for breaking change marker in title (!)
           HAS_BREAKING_MARKER=false
           if echo "$PR_TITLE" | grep -qE '!:'; then
