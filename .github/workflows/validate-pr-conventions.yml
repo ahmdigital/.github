@@ -40,7 +40,7 @@ jobs:
 
             # Update the PR title to match the new commit message
             echo "📝 Updating PR title to: $NEW_MSG"
-            gh pr edit $PR_NUMBER --title "$NEW_MSG"
+            gh pr edit "$PR_NUMBER" --title "$NEW_MSG"
             echo "✅ PR title updated"
 
             echo "✅ Revert commit normalised to conventional commit format in PR title"
@@ -233,9 +233,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
           PR_TITLE=$(gh pr view "$PR_NUMBER" --json title --jq '.title')
+          PR_BODY=$(gh pr view "$PR_NUMBER" --json body -q .body)
 
           # Check for breaking change marker in title (!)
           HAS_BREAKING_MARKER=false
