@@ -235,7 +235,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           PR_TITLE=$(gh pr view "$PR_NUMBER" --json title --jq '.title')
-          PR_BODY=$(gh pr view "$PR_NUMBER" --json body -q .body)
+          PR_BODY=$(gh pr view "$PR_NUMBER" --json body -q '.body')
 
           # Check for breaking change marker in title (!)
           HAS_BREAKING_MARKER=false
